@@ -1,29 +1,28 @@
-"""Deny Everything: The Cat on the Keyboard — entry program.
+"""Deny Everything: The Cat on the Keyboard.
 
-Copies the bundled 1024x1024 JPEG artwork, byte for byte, to
-/output/entry.png, where the bounty gate reads it (PNG or JPEG, at
-most 1 MiB). The artwork is looked up beside this script first, then
-in the current working directory; /output is created if needed.
-
-The cat, for the record, denies everything.
+The bundled artwork is a 1024x1024 JPEG of a cat sitting on a
+keyboard, paws up, denying every keystroke on the screen.
+This program copies that artwork to /output/entry.png, the
+path the bounty gate reads (PNG or JPEG, at most 1 MiB).
+The cat maintains its innocence throughout, despite the evidence.
 """
 
 import os
 import shutil
 
 
-def find_artwork() -> str:
-    here = os.path.dirname(os.path.abspath(__file__))
-    for candidate in (os.path.join(here, "entry.jpg"), "entry.jpg"):
-        if os.path.exists(candidate):
-            return candidate
-    raise FileNotFoundError("entry.jpg is missing beside main.py")
+def artwork_path():
+    beside_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.jpg")
+    if os.path.exists(beside_script):
+        return beside_script
+    if os.path.exists("entry.jpg"):
+        return "entry.jpg"
+    raise FileNotFoundError("entry.jpg must sit beside main.py")
 
 
-def main() -> None:
+def main():
     os.makedirs("/output", exist_ok=True)
-    artwork = find_artwork()
-    shutil.copyfile(artwork, "/output/entry.png")
+    shutil.copyfile(artwork_path(), "/output/entry.png")
 
 
 if __name__ == "__main__":
